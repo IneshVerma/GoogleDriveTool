@@ -40,12 +40,12 @@ public static void main(String[] args) {
             continue;
         }
    }
-
+   googleDriveAccount account = null;
    try(BufferedReader br = new BufferedReader(new FileReader("storage.txt"))){
         String key = br.readLine();
         String name = br.readLine();
         String emailAddress = br.readLine();
-        googleDriveAccount account = new googleDriveAccount(key, name, emailAddress);
+        account = new googleDriveAccount(key, name, emailAddress);
         System.out.println("Account created successfully!");
         System.out.println("Name: " + account.getName());
         System.out.println("Email Address: " + account.getEmailAddress());
