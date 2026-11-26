@@ -1,3 +1,4 @@
+package app.src.main.java;
 import java.io.*;
 
 public static void main(String[] args) {
