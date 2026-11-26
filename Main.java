@@ -15,9 +15,12 @@ public static void main(String[] args) {
         
     } catch (IOException e) {
         go1 = true;
+    } catch (Exception e) {
+        go1 = true;
     }
     
-   while (go1){
+    
+    while (go1){
         
         String key = IO.readln("Enter API key: ");
         String name = IO.readln("Enter your name: ");
@@ -38,10 +41,15 @@ public static void main(String[] args) {
         } catch (IOException e) {
             System.out.println("An error occurred while writing to the file. Please try again.");
             continue;
+        } catch (Exception e) {
+            System.out.println("An unexpected error occurred. Please try again.");
+            continue;
         }
-   }
-   googleDriveAccount account = null;
-   try(BufferedReader br = new BufferedReader(new FileReader("storage.txt"))){
+        //generic exception handling for the file writing process, if the file cannot be written to, we will prompt the user to enter their information again
+
+    }
+    googleDriveAccount account = null;
+    try(BufferedReader br = new BufferedReader(new FileReader("storage.txt"))){
         String key = br.readLine();
         String name = br.readLine();
         String emailAddress = br.readLine();
@@ -53,7 +61,10 @@ public static void main(String[] args) {
         System.out.println("An error occurred while reading from the file.");
     } catch (KeyNotCorrect e) {
         System.out.println("The key or email address is not correct.");
+    } catch (Exception e) {
+        System.out.println("An unexpected error occurred. Please restart the program and try again.");
     }
+    
 
    
 
